@@ -1,0 +1,39 @@
+class Solution {
+public:
+    vector<vector<int>> minAbsDiff(vector<vector<int>>& grid, int k) {
+          int m=grid.size();
+          int n=grid[0].size();
+          vector<vector<int>>arr(m-k+1,vector<int>(n-k+1,0));
+          for(int i=0;i<m-k+1;i++){
+            for(int j=0;j<n-k+1;j++){
+                     set<int>st;
+                         
+                         for(int x=i;x<i+k;x++){
+                            for(int y=j;y<j+k;y++){
+                                 st.insert(grid[x][y]); 
+                               
+                            }
+                         }
+
+                         int minidiff=INT_MAX;
+                        bool first = true;
+                        int prev;
+                                     
+                       for(auto it:st){
+                        if(!first){
+                        int diff=it-prev;
+                        minidiff=min(diff,minidiff);
+                        }
+                         prev=it;
+                         first=false;   
+                       }
+                     if(minidiff==INT_MAX){
+                        minidiff=0;
+                     }
+                      arr[i][j]=minidiff;
+            }
+          }
+         return arr;
+    }
+};
+
